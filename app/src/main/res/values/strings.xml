@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">TechEdu</string>
+    <string name="tagline">Learn. Grow. Succeed.</string>
+    <string name="hero_title">Your Learning Journey, Simplified</string>
+    <string name="hero_subtitle">Manage your Applied Technology school, lessons, quizzes, and teacher communication in one clean place.</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="signing_in">Signing in…</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="contact_support">Contact Support</string>
+    <string name="features_title">Built for Applied Technology Schools</string>
+</resources>

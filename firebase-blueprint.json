@@ -1,0 +1,210 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student or teacher account profile including PII and academic configuration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "role": { "type": "string", "enum": ["student", "teacher"], "description": "User role in TechEdu." },
+        "fullName": { "type": "string", "description": "Full display name." },
+        "email": { "type": "string", "description": "User email address." },
+        "nationalId": { "type": "string", "description": "Optional 14-digit National ID for students." },
+        "memberCode": { "type": "string", "description": "Student code (S-xxxx) or Teacher code (T-xxxx)." },
+        "school": { "type": "string", "description": "Selected Applied Technology school." },
+        "grade": { "type": "string", "description": "Student grade year." },
+        "specialization": { "type": "string", "description": "Student technical specialization." },
+        "subjects": { "type": "array", "description": "Teacher taught subjects." },
+        "grades": { "type": "array", "description": "Teacher taught grades." },
+        "setupDone": { "type": "boolean", "description": "Whether onboarding wizard is complete." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["userId", "role", "fullName", "email", "memberCode", "setupDone", "createdAt", "updatedAt"]
+    },
+    "DirectoryEntry": {
+      "title": "DirectoryEntry",
+      "description": "Non-PII school directory entry used for student-teacher messaging and class counts.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "teacher"] },
+        "school": { "type": "string" },
+        "memberCode": { "type": "string" },
+        "grade": { "type": "string" },
+        "specialization": { "type": "string" },
+        "subjects": { "type": "array" },
+        "grades": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "role", "school", "memberCode", "createdAt", "updatedAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "A school-specific or general curriculum lesson published by a teacher.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "school": { "type": "string", "description": "Target school name or empty string for general subjects." },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "grades": { "type": "array" },
+        "durationMins": { "type": "integer" },
+        "videoName": { "type": "string" },
+        "pdfName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "school", "subject", "title", "description", "grades", "durationMins", "createdAt", "updatedAt"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "A timed multiple-choice quiz with questions and options.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "school": { "type": "string" },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "durationMins": { "type": "integer" },
+        "grades": { "type": "array" },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "school", "subject", "title", "durationMins", "grades", "questions", "createdAt", "updatedAt"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Per-user lesson completion and recency record.",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "lastOpenedAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lessonId", "completed", "lastOpenedAt", "createdAt", "updatedAt"]
+    },
+    "QuizResult": {
+      "title": "QuizResult",
+      "description": "Per-user recorded quiz score and elapsed duration.",
+      "type": "object",
+      "properties": {
+        "quizId": { "type": "string" },
+        "quizTitle": { "type": "string" },
+        "subject": { "type": "string" },
+        "school": { "type": "string" },
+        "score": { "type": "integer" },
+        "total": { "type": "integer" },
+        "durationSec": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["quizId", "quizTitle", "subject", "school", "score", "total", "durationSec", "createdAt"]
+    },
+    "QuizAttemptSummary": {
+      "title": "QuizAttemptSummary",
+      "description": "Non-PII quiz attempt counter record for teacher analytics.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string" },
+        "school": { "type": "string" },
+        "subject": { "type": "string" },
+        "quizId": { "type": "string" },
+        "score": { "type": "integer" },
+        "total": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "school", "subject", "quizId", "score", "total", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct student-teacher conversation metadata.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "participantNames": { "type": "object" },
+        "school": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantUids", "participantNames", "school", "lastMessage", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual chat message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderName", "participantUids", "text", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Support inquiry submitted from the Contact page.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile owned by userId."
+    },
+    "/users/{userId}/lessonProgress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "User-scoped lesson completion and recency."
+    },
+    "/users/{userId}/quizResults/{resultId}": {
+      "schema": { "$ref": "#/entities/QuizResult" },
+      "description": "User-scoped quiz score history."
+    },
+    "/directory/{userId}": {
+      "schema": { "$ref": "#/entities/DirectoryEntry" },
+      "description": "Non-PII school directory entries."
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Curriculum lessons authored by teachers."
+    },
+    "/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/Quiz" },
+      "description": "Timed quizzes authored by teachers."
+    },
+    "/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttemptSummary" },
+      "description": "Non-PII school quiz attempt summaries."
+    },
+    "/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Student-teacher direct chat threads."
+    },
+    "/conversations/{convId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages within a student-teacher thread."
+    },
+    "/contactMessages/{msgId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "User-submitted support inquiries."
+    }
+  }
+}
